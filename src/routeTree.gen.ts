@@ -10,33 +10,116 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MatchRouteImport } from './routes/match'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as OpportunityRouteImport } from './routes/opportunity'
+import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ApiPublicJobsRefreshListingsRouteImport } from './routes/api/public/jobs/refresh-listings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MatchRoute = MatchRouteImport.update({
+  id: '/match',
+  path: '/match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunityRoute = OpportunityRouteImport.update({
+  id: '/opportunity',
+  path: '/opportunity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsRefreshListingsRoute =
+  ApiPublicJobsRefreshListingsRouteImport.update({
+    id: '/api/public/jobs/refresh-listings',
+    path: '/api/public/jobs/refresh-listings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/match': typeof MatchRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/opportunity': typeof OpportunityRoute
+  '/partners': typeof PartnersRoute
+  '/privacy': typeof PrivacyRoute
+  '/api/public/jobs/refresh-listings': typeof ApiPublicJobsRefreshListingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/match': typeof MatchRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/opportunity': typeof OpportunityRoute
+  '/partners': typeof PartnersRoute
+  '/privacy': typeof PrivacyRoute
+  '/api/public/jobs/refresh-listings': typeof ApiPublicJobsRefreshListingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/match': typeof MatchRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/opportunity': typeof OpportunityRoute
+  '/partners': typeof PartnersRoute
+  '/privacy': typeof PrivacyRoute
+  '/api/public/jobs/refresh-listings': typeof ApiPublicJobsRefreshListingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/match'
+    | '/opportunities'
+    | '/opportunity'
+    | '/partners'
+    | '/privacy'
+    | '/api/public/jobs/refresh-listings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/match'
+    | '/opportunities'
+    | '/opportunity'
+    | '/partners'
+    | '/privacy'
+    | '/api/public/jobs/refresh-listings'
+  id:
+    | '__root__'
+    | '/'
+    | '/match'
+    | '/opportunities'
+    | '/opportunity'
+    | '/partners'
+    | '/privacy'
+    | '/api/public/jobs/refresh-listings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MatchRoute: typeof MatchRoute
+  OpportunitiesRoute: typeof OpportunitiesRoute
+  OpportunityRoute: typeof OpportunityRoute
+  PartnersRoute: typeof PartnersRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ApiPublicJobsRefreshListingsRoute: typeof ApiPublicJobsRefreshListingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +131,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/match': {
+      id: '/match'
+      path: '/match'
+      fullPath: '/match'
+      preLoaderRoute: typeof MatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunity': {
+      id: '/opportunity'
+      path: '/opportunity'
+      fullPath: '/opportunity'
+      preLoaderRoute: typeof OpportunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/refresh-listings': {
+      id: '/api/public/jobs/refresh-listings'
+      path: '/api/public/jobs/refresh-listings'
+      fullPath: '/api/public/jobs/refresh-listings'
+      preLoaderRoute: typeof ApiPublicJobsRefreshListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MatchRoute: MatchRoute,
+  OpportunitiesRoute: OpportunitiesRoute,
+  OpportunityRoute: OpportunityRoute,
+  PartnersRoute: PartnersRoute,
+  PrivacyRoute: PrivacyRoute,
+  ApiPublicJobsRefreshListingsRoute: ApiPublicJobsRefreshListingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

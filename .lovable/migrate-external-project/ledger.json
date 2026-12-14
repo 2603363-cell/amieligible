@@ -1,0 +1,14 @@
+[
+  {"capability": "code: 5 static pages (home, match, opportunities, opportunity, partners)", "source": "index.html, match.html, opportunities.html, opportunity.html, partners.html, app.js, styles.css", "outcome": "migrate", "status": "in_progress", "next_action": "port to TanStack routes"},
+  {"capability": "schema", "source": "none in archive", "outcome": "absent", "status": "verified", "next_action": "none"},
+  {"capability": "records", "source": "none in archive", "outcome": "absent", "status": "verified", "next_action": "none"},
+  {"capability": "auth identities and authorization", "source": "none in archive", "outcome": "absent", "status": "verified", "next_action": "none"},
+  {"capability": "uploaded file bytes (logo, two photos)", "source": "images/", "outcome": "migrate", "status": "in_progress", "next_action": "store as Lovable assets"},
+  {"capability": "external provider: SkillzDunya public jobs API (browser fetch, no key)", "source": "app.js loadLiveFeeds", "outcome": "preserve", "status": "in_progress", "next_action": "verify live fetch in browser"},
+  {"capability": "browser storage: profile, saved listings, 12h feed cache", "source": "app.js localStorage keys aie-profile, aie-saved, aie-live-jobs-v1", "outcome": "preserve", "status": "in_progress", "next_action": "verify"},
+  {"capability": "public endpoints, callbacks, webhooks, schedules", "source": "none in archive", "outcome": "absent", "status": "verified", "next_action": "none"},
+  {"capability": "secrets", "source": "none in archive", "outcome": "absent", "status": "verified", "next_action": "none"},
+  {"capability": "partner contact (mailto link to placeholder address)", "source": "partners.html", "outcome": "preserve", "status": "in_progress", "next_action": "user to supply a real contact address or choose a form"},
+  {"capability": "cutover", "source": "static files, no known host", "outcome": "n/a", "status": "pending", "next_action": "publish when user is ready"},
+  {"capability": "verification", "source": "-", "outcome": "-", "status": "pending", "next_action": "browser check of all pages"}
+]
