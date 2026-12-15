@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Styling: the migrated site's stylesheet is `src/site.css` (class-based, imported unlayered from `src/styles.css`); Tailwind preflight is intentionally not loaded because that CSS relies on browser default spacing. Add page styles there, reusing its CSS variables.
+- Listings data: feeds are fetched only on the server (`src/lib/library.server.ts`) and stored in `listings`; pages read through the `getLibrary` server function. The browser never calls a feed directly. Why: stored listings must survive feed outages and carry a last-checked time.
+- Feed terms: the SkillzDunya feed allows only page 1 of each query without a key; never paginate unless `SKILLZDUNYA_API_KEY` is set. Do not scrape sources that have no feed; add them to `sources` as `directory` rows (link only).
+- Scheduled refresh: `/api/public/jobs/refresh-listings` is called by a managed HTTP schedule; change its timing with the schedule tools, not SQL.
+- Profile and saved listings live in browser storage (`src/lib/device-store.ts`, keys `aie-profile`, `aie-saved`); there are no user accounts.

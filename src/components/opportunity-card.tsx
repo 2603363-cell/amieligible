@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import campus from "@/assets/card-campus.jpg.asset.json";
 import students from "@/assets/card-students.jpg.asset.json";
 import team from "@/assets/card-team.jpg.asset.json";
-import work from "@/assets/card-work.jpg.asset.json";
 import { toggleSaved, useSaved } from "@/lib/device-store";
 import {
   formatChecked,
@@ -19,7 +18,7 @@ const art: Record<OpportunityType, { url: string; alt: string }> = {
   scholarship: { url: campus.url, alt: "University campus building" },
   admission: { url: students.url, alt: "University students on campus" },
   internship: { url: team.url, alt: "Early-career team working together" },
-  job: { url: work.url, alt: "People working at a shared office desk" },
+  job: { url: team.url, alt: "Colleagues working together at a table" },
 };
 
 export function SaveButton({ id }: { id: string }) {

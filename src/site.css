@@ -73,3 +73,5 @@
 .site-message p{color:#74888a;font-size:13px;margin:0 0 22px}
 .site-message .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 button.button{font-family:inherit}
+.op-card-content>p{font-size:10px;color:#74888a;line-height:1.7;margin:0 0 13px}
+@media(max-width:680px){.live-banner-copy{flex:1 1 calc(100% - 60px)}.live-data-banner .button{margin-left:0;width:100%}}
